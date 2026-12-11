@@ -21,7 +21,8 @@ $skillNames = @(
     "readme",
     "product-readme",
     "readable-readme",
-    "extensive-readme"
+    "extensive-readme",
+    "write-pr-description"
 )
 $skipDirNames = @("node_modules", "external", ".git", "dist", ".next", "__pycache__")
 

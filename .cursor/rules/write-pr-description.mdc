@@ -1,0 +1,13 @@
+---
+description: When creating or updating a PR, load write-pr-description skill first
+alwaysApply: true
+---
+
+# PR descriptions
+
+Before drafting, creating, editing, or refreshing any pull request title or body
+(`gh pr create`, `gh pr edit`, "open a PR", "update the PR"):
+
+1. Read `.cursor/skills/write-pr-description/SKILL.md` and `format.md`.
+2. Do **not** use a generic `## Summary` / `## Test plan` stub.
+3. After a rework or force-push, rewrite the body to match the current branch.

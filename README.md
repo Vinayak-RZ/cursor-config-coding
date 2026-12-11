@@ -20,7 +20,7 @@
 
 > Full internals (every package, file map, how the repo runs): [Extensive README](docs/EXTENSIVE.md)
 
-Turn Cursor into a plan-then-ship engineering workflow. **31 skills**, **21 rules**.
+Turn Cursor into a plan-then-ship engineering workflow. **37 skills**, **25 rules**.
 
 You keep every product and architecture decision. The agent writes the plan, stops, and waits. You approve. Then it executes. Describe the job in plain language.
 
@@ -30,13 +30,13 @@ You keep every product and architecture decision. The agent writes the plan, sto
 
 ## Proof
 
-This is the inventory check, not `--help`. It counts the 31 skills, the three always-on rules, and the Spec Kit pin.
+This is the inventory check, not `--help`. It counts the 37 skills, the seven always-on rules, and the Spec Kit pin.
 
 ```text
 $ .\scripts\validate-config.ps1
-ok  : skill count 31
-ok  : always-on rules: ai-anti-patterns, ponytail, rule-awareness
-ok  : always-on lines 51 (<= 120)
+ok  : skill count 37
+ok  : always-on rules: ai-anti-patterns, briefing, deterministic-quality, ponytail, rule-awareness, think-before-code, write-pr-description
+ok  : always-on lines 111 (<= 160)
 ok  : Spec Kit pin v1.0.6 in script/manifest/source
 ok  : nawab PLAN.template.lite.md exists
 ok  : skills have no named-gold-repo strings

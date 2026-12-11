@@ -8,7 +8,7 @@ Skills in this config describe **jobs** (plan, README, architecture), not a name
 
 ## Always on
 
-Read `.cursor/skills/ponytail/SKILL.md` before any code edit. Plan mode: load `nawab-plans` at **lite / standard / project** (lite unless the user asks full nawab or the work is multi-package). graph-engineering **or** graph-of-loops only if named (never both) — not graphify.
+Read `.cursor/skills/ponytail/SKILL.md` before any code edit. Before creating or updating a PR body, read `write-pr-description` (`format.md` included). Plan mode: load `nawab-plans` at **lite / standard / project** (lite unless the user asks full nawab or the work is multi-package). graph-engineering **or** graph-of-loops only if named (never both) — not graphify.
 
 ## Skills
 
@@ -24,6 +24,7 @@ Read `.cursor/skills/ponytail/SKILL.md` before any code edit. Plan mode: load `n
 | README | `readme` router — product vs readable; writers load `copywriting` + `anti-slop.md` |
 | Copy | `copywriting` — public sentences (READMEs, landings, CTAs); category + conversion for host-run products; anti-slop pass required |
 | Vinayak's voice | `write-like-vinayak` — drafts and edits he will sign or publish; read `stamped.md` in that folder when the subject is Stamped |
+| PR body | `write-pr-description` — human-reviewer format; bans Summary / Test plan stubs |
 | Review | `ponytail-review`, `ponytail-audit` |
 | Brief and plan | `briefing-and-planning`, `think-before-ship`, `product-architecture-context`, `formal-verification-starter` (uses pstack) |
 

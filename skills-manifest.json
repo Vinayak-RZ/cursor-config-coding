@@ -1,6 +1,6 @@
 ﻿{
   "version": 8,
-  "description": "Coding Cursor config — 36 skills, 24 rules, briefing + plan-then-build, quality-pack, pstack companion docs",
+  "description": "Coding Cursor config — 37 skills, 25 rules, briefing + plan-then-build, quality-pack, write-pr-description, pstack companion docs",
   "mcp": {
     "default_server": "agent-patterns",
     "url": "https://mcp.agentpatternscatalog.org/mcp",
@@ -15,7 +15,7 @@
     "rule": "speckit"
   },
   "preinstalled": {
-    "count": 36,
+    "count": 37,
     "categories": {
       "planning": ["nawab-plans", "graph-engineering", "graph-of-loops"],
       "minimal-code": [
@@ -38,7 +38,7 @@
         "formal-verification-starter"
       ],
       "nextjs": ["nextjs-app-router-patterns", "vercel-react-best-practices"],
-      "documentation": ["readme", "product-readme", "readable-readme", "extensive-readme", "copywriting", "write-like-vinayak"],
+      "documentation": ["readme", "product-readme", "readable-readme", "extensive-readme", "copywriting", "write-like-vinayak", "write-pr-description"],
       "learning": ["learn-while-building"],
       "animation": ["gsap-framer-scroll-animation"],
       "ui": ["impeccable", "web-design-guidelines", "frontend-design", "modern-web-guidance"],
@@ -54,7 +54,8 @@
       "ai-anti-patterns",
       "deterministic-quality",
       "think-before-code",
-      "briefing"
+      "briefing",
+      "write-pr-description"
     ],
     "contextual": [
       "planning",

@@ -140,7 +140,7 @@ sequenceDiagram
    agent-requested. Stack extras install through `install-catalog-skill.ps1`.
 7. After a milestone, `git-commit-discipline.mdc` wants a conventional commit.
    Auto-push at 10 unpushed commits, or when you ask.
-8. `scripts/validate-config.ps1` is the distro gate: 31 skills, three always-on
+8. `scripts/validate-config.ps1` is the distro gate: 37 skills, seven always-on
    names, line budget, Spec Kit pin, lite template, portable skill bodies.
 
 **Cloud path.** A junction is local. Cloud agents need `.cursor/skills/` in the
@@ -157,8 +157,8 @@ This is not an npm workspace. Top-level folders are the packages.
 | Package | Path | Role | Entry |
 |---------|------|------|-------|
 | Root contract | `.` | What the agent and the validator treat as source of truth | `AGENTS.md`, `skills-manifest.json` |
-| Rules | `.cursor/rules` | 21 `.mdc` invariants (3 always-on) | `rule-awareness.mdc` |
-| Skills | `.cursor/skills` | 30 pre-installed jobs | each `SKILL.md` |
+| Rules | `.cursor/rules` | 25 `.mdc` invariants (7 always-on) | `rule-awareness.mdc` |
+| Skills | `.cursor/skills` | 37 pre-installed jobs | each `SKILL.md` |
 | Skills catalog | `.cursor/skills-catalog` | Optional stacks, not loaded by Cursor | `stacks.json` |
 | MCP | `.cursor/mcp.json` | Default Agent Patterns Catalog | `mcp.json` |
 | Scripts | `scripts/` | Junction, Spec Kit, sync, catalog, validate | `link-to-project.ps1` |
@@ -177,7 +177,7 @@ and `README.md`.
 
 **How it works.** `AGENTS.md` is the short always-on map: ponytail → nawab
 lite in Plan mode → Spec Kit for greenfield → implement → validate → commit.
-`skills-manifest.json` version 8 lists the 31 skills, MCP default, Spec Kit
+`skills-manifest.json` version 8 lists the 37 skills, MCP default, Spec Kit
 pin, and optional catalog rows. `DECISIONS.md` holds ADRs 001-004.
 `IMPLEMENTATION_PLAN.md` and `PROGRESS.md` are the 2026 audit ledger for
 **this** config, not for linked apps.
@@ -239,7 +239,7 @@ point at skills instead of duplicating workflows. See
 user names the skill. Graph skills wait until the user names them.
 
 **How it works.** Each folder with a `SKILL.md` is one pre-installed skill.
-`validate-config.ps1` counts those folders and expects **30**.
+`validate-config.ps1` counts those folders and expects **37**.
 
 #### Pre-installed skills
 
@@ -267,6 +267,7 @@ user names the skill. Graph skills wait until the user names them.
 | `extensive-readme` | Internals companion | This document's skill |
 | `copywriting` | Public sentences | Scorecard + anti-slop; never invent proof |
 | `write-like-vinayak` | His voice | Drafts he will sign or publish; Stamped snapshot in `stamped.md` |
+| `write-pr-description` | PR bodies | Human-reviewer format; bans Summary / Test plan stubs |
 | `learn-while-building` | Teaching | Research briefs, phase learning |
 | `impeccable` | UI polish | Craft, type, motion, critique |
 | `frontend-design` | Blank-canvas UI | Distinctive visual identity |
@@ -456,10 +457,10 @@ product-readme → copywriting + readme/anti-slop.md
 |------|--------|--------|
 | Default MCP | `.cursor/mcp.json` | `agent-patterns`, no key |
 | Optional MCP | `.cursor/mcp.json.example` | GitHub token, Context7 key |
-| Skill inventory | `skills-manifest.json` | `preinstalled.count` must stay 31 |
+| Skill inventory | `skills-manifest.json` | `preinstalled.count` must stay 37 |
 | Spec Kit pin | manifest, `SPEC_KIT.md`, `speckit-SOURCE.txt`, `install-spec-kit.ps1` | `v1.0.6` |
 | Stack detect | `skills-catalog/stacks.json` | Not auto-installed |
-| Always-on line budget | `validate-config.ps1` | 120 lines |
+| Always-on line budget | `validate-config.ps1` | 160 lines |
 | App overlay | `templates/AGENTS.overlay.md` | Copied once |
 | Hooks | none | Add per app if you need format/lint enforcement |
 | License file | none | No `LICENSE` in this tree today |
@@ -474,10 +475,11 @@ There is no unit test runner and no `.github/workflows` directory.
 
 The distro test is `scripts/validate-config.ps1`. It checks:
 
-- Directory count of `.cursor/skills/*/SKILL.md` equals `preinstalled.count` (31)
-- `alwaysApply: true` names are exactly `ai-anti-patterns`, `ponytail`,
-  `rule-awareness`
-- Combined always-on line count ≤ 120 (currently 51)
+- Directory count of `.cursor/skills/*/SKILL.md` equals `preinstalled.count` (37)
+- `alwaysApply: true` names are exactly `ai-anti-patterns`, `briefing`,
+  `deterministic-quality`, `ponytail`, `rule-awareness`, `think-before-code`,
+  `write-pr-description`
+- Combined always-on line count ≤ 160
 - `v1.0.6` appears in the four pin files; old `v0.12.11` is banned except as
   history in `SPEC_KIT.md`
 - `nawab-plans/PLAN.template.lite.md` exists
