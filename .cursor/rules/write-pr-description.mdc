@@ -1,5 +1,5 @@
 ---
-description: When creating or updating a PR, load write-pr-description skill first
+description: When creating or updating a PR, load write-pr-description and write-like-vinayak
 alwaysApply: true
 ---
 
@@ -9,5 +9,8 @@ Before drafting, creating, editing, or refreshing any pull request title or body
 (`gh pr create`, `gh pr edit`, "open a PR", "update the PR"):
 
 1. Read `.cursor/skills/write-pr-description/SKILL.md` and `format.md`.
-2. Do **not** use a generic `## Summary` / `## Test plan` stub.
-3. After a rework or force-push, rewrite the body to match the current branch.
+2. Read `write-like-vinayak` and write the body in that voice (internal-note room).
+3. Tell the human story of what went down so a reader need not open the diff.
+   Put any code-reading guide last, under "If you need the code", or omit it.
+4. Do **not** use a generic `## Summary` / `## Test plan` stub.
+5. After a rework or force-push, rewrite the body to match the current branch.

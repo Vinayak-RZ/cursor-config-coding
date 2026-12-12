@@ -1,7 +1,11 @@
-# Writing guides for reviewers
+# If you need the code (optional, always last)
 
-A review guide says where to start and where to concentrate. The author knows which parts
-were hard; the reviewer does not. That gap is the whole value.
+This material is optional. In the PR body it belongs only under **If you need the
+code**, after the human story. Never put it above "What we changed".
+
+Most readers should not need this section. Use it when the story is not enough
+and someone chooses to open the diff: where to start, and where the author wants
+attention.
 
 ## Which part of this file you need
 

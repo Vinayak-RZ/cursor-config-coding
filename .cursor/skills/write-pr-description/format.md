@@ -1,140 +1,160 @@
-# PR body format (for a human reviewer)
+# PR body format (read this and know the PR)
 
-Write so a competent reviewer can stop at any point and still leave with a
-correct picture. Coarse first, detail later. Every section exists only if it
-earns its place; drop empty headings.
+The description is the story of what happened. A person who never opens the
+diff should still leave knowing what changed, why it mattered, what it feels
+like now, and what was checked. Code review is optional after that, not the
+default path.
 
-## What the reader is trying to learn
+Write for a sharp non-specialist: someone who knows the product and the team,
+not the file tree. Prefer everyday words. When a technical name is unavoidable,
+say what it does in plain language next to it.
+
+## What the reader should walk away with
 
 In this order:
 
-1. **What is this, and is it mine?** Claim of the PR in one breath.
-2. **Why now?** What was broken, costly, or impossible before.
-3. **What is the shape of the fix?** Behavior and structure, not a file list.
-4. **Where should I look, and what might bite?** Reading order, risks, doubts.
-5. **What am I being asked to ratify?** Decisions and rejected alternatives.
-6. **What changes for users or other systems?** Observable behavior, including
-   side effects.
-7. **How do we know?** What ran and what it showed; what did not run.
-8. **What is out of bounds?** So they do not chase ghosts in this diff.
+1. **What landed, in one breath.** The outcome, not the file list.
+2. **Why this existed.** What was wrong, awkward, or missing before, in human
+   terms.
+3. **What actually went down.** The story of each move: before → what we did →
+   after, including catches and side effects.
+4. **What you would notice.** Behaviour a user, operator, or teammate would see.
+5. **How we know.** What was run and what it showed, or what did not run.
+6. **What this PR is not.** Boundaries, so nobody chases ghosts.
+7. **Only if needed: where to look in the code.** Optional. Always last.
 
-If a layer has nothing true to say, skip it. Do not invent filler to keep the
-outline.
+If a layer has nothing true to say, skip it. Do not invent filler.
 
 ## Default shape (no repo template)
 
 ```markdown
 <opening: 1–3 sentences, no heading>
 
-## Review guide          ← only when needed (see below)
+## What was going on
 
-## Context               ← only if why/before is not already clear in the opening
+## What we changed
+### … one human heading per distinct move …
 
-## Approach              ← shape of the solution; decisions; rejected alternatives
+## What you would notice
 
-## Behaviour             ← observable changes and side effects worth naming
+## How we checked
 
-## Verification          ← commands + results, or honest gaps
+## What this is not
 
-## Out of scope          ← only when the boundary is easy to misunderstand
+## If you need the code          ← optional, always last
 ```
 
 Rename headings if the repo template requires different words. Keep this
-**information order** even under other names.
+**information order**. Never put a review guide above the story.
 
 ### Opening (required)
 
-No heading above it. One to three sentences that answer: what this PR does, and
-why that was worth doing. After this paragraph alone, the reader should know
-whether to review it and what success looks like.
+No heading. One to three sentences: what this PR does, and why that was worth
+doing. Answer first. After this alone, the reader should know what landed.
 
-Bad opening: restates the file list, or says "improve UX" with no mechanism.
-Good opening: names the situation that forced the work, then the move.
+Bad: "Improve UX and refactor components."
+Good: "The ask box was a single line with a separate button. This PR turns it
+into one composer you type in, and fixes the mascot that looked dead on machines
+with animations switched off."
 
-### Review guide (optional, place high)
+### What was going on (optional)
 
-Include when any of these is true:
+Use when the opening cannot carry the before-picture. Describe the situation in
+the reader's world: what broke, what felt wrong, what you could not do. Not a
+tour of old modules.
 
-- Reading order is non-obvious (B only makes sense after A)
-- You want attention on a specific doubt, decision, or one-way door
-- Blast radius reaches beyond the touched files (auth, schema, shared contracts,
-  kill switches, data disclosure, flag defaults)
+### What we changed (required for anything non-trivial)
 
-Contents: a short reading order and/or focus areas that name files, symbols, or
-decisions. Never lecture on how to review code. On a small PR, fold this into the
-opening as one sentence instead of a section.
+This is the heart. Tell what went down in human words.
 
-More detail: [references/review-guide.md](references/review-guide.md).
+For each distinct move (use a short heading or a numbered block):
 
-### Context (optional)
+1. What it was like before
+2. What we did about it
+3. What it is like now
+4. Any catch worth knowing (side effect, safety change, surprising cause)
 
-Use when the opening cannot carry the "before" picture without getting long.
-Say what was wrong or missing, in the reader's world, not a tour of old code.
-Skip if the motivation is already obvious from the opening.
+Several independent moves → several blocks. Do not number mechanical churn.
+Do not narrate every function. Do narrate the cause when it is the interesting
+part ("it was not deleted; Windows had animations off, so the character froze").
 
-### Approach (optional)
+Prefer scenes over jargon:
 
-The shape of the solution and the calls you made:
+- Before: "Refactored the reduced-motion codepath in MascotCanvas."
+- After: "On a PC with Windows animations turned off, the mascot froze on one
+  pose and looked deleted. It still blinks and follows the pointer; it just
+  drops the flashy spins."
 
-- How the pieces fit (one level above the diff)
-- Decisions with a real alternative, and why the other lost
-- What you are unsure of
+### What you would notice (optional)
 
-Do not manufacture alternatives. Do not narrate every function. Mechanism only
-where the code alone will mislead.
+Observable behaviour for a user or teammate, including side effects. Permissions:
+say what is now allowed or refused. Removals of controls or copy: say what is
+gone and what still covers the job.
 
-### Behaviour (optional)
+Skip when the "What we changed" blocks already make this obvious.
 
-Explicit user- or system-visible changes, including side effects of the main
-move. Permissions: state the direction (now allowed / now refused). Removals of
-controls, copy, or safety paths: say what is gone and what still covers the job.
+### How we checked (usually required when something non-trivial ran or failed to)
 
-For a single focused change, the opening plus Approach may be enough; then skip
-this heading.
+Observation, not intent. Command or job, and what it showed. Gaps stated
+plainly: nothing ran, CI-only expectation, tests added but unrun, blocked on
+device or credentials. Prefer one measured check on the riskiest claim over a
+list of test names. Never write "tested locally" as if it were a result.
 
-When the PR contains several independent moves, prefer short numbered blocks
-under Approach or Behaviour (one move per block: what changed, why it matters,
-non-obvious catch). Do not number mechanical file churn.
+### What this is not (optional)
 
-### Verification (usually required if anything non-trivial ran — or failed to)
+Pre-existing issues, deliberate follow-ups, related traps that are out of this
+diff. Only when a reader would otherwise waste time. Confirm "already on main"
+against the base.
 
-Report observation, not intent:
+### If you need the code (optional, always last)
 
-- Command (or job) and what it showed
-- Gaps: nothing ran / CI-only expectation / tests added but unrun / blocked on
-  device or credentials
+Only when reading order is non-obvious, you have a real doubt, or the blast
+radius is wide (auth, schema, shared contracts, kill switches, data disclosure,
+flag defaults). Short: where to look, what you are unsure of. Never lecture on
+how to review. On a small PR, skip this section entirely.
 
-Prefer one measured check on the riskiest claim over a long inventory of test
-names. Never write "tested locally" as if it were a result.
-
-### Out of scope (optional)
-
-Pre-existing issues, deliberate follow-ups, and traps that look related in the
-diff but are not part of this change. Only when a reviewer would otherwise waste
-time. Confirmed against the base when you claim "already on main".
+Details for when this section is warranted:
+[references/review-guide.md](references/review-guide.md). Put that content here
+at the bottom, never above the story.
 
 ## Size → shape
 
 | Kind of change | Use |
 | --- | --- |
-| One-line / mechanical | Opening only (maybe one Verification line) |
-| Bug fix | Opening with symptom; short Approach or Before→After in Behaviour; Verification |
-| Focused feature | Opening + Approach + Verification; Review guide if risky |
-| Several independent moves | Opening that counts them; numbered blocks; Review guide if order matters; Verification; Out of scope if needed |
-| Foundational / wide blast radius | Full stack; Review guide near the top is mandatory |
+| One-line / mechanical | Opening only (maybe one How we checked line) |
+| Bug fix | Opening with the symptom; one "What we changed" block; How we checked |
+| Focused feature | Opening + What was going on if needed + What we changed + How we checked |
+| Several independent moves | Opening that counts them; one block per move; How we checked; What this is not if needed |
+| Foundational / wide blast radius | Full story first; "If you need the code" last |
+
+Err on the side of a fuller human story. Short is fine for tiny diffs. For real
+product work, detail that helps a non-specialist understand beats a thin
+technical summary.
 
 ## Title
 
-Same inverted-pyramid rule: the title is the coarsest claim. Outcome or risk
-surface, sentence case, specific enough that two PRs in the same area would not
-share it.
+Outcome in everyday words, sentence case. Specific enough that two PRs in the
+same area would not share it. Avoid "Update files", "UI improvements", "Fix stuff".
+
+## Voice
+
+Treat this as an **internal note** in the write-like-vinayak sense: conclusion
+first, concrete mechanism, ordinary words, no brochure rhythm. Full guidance:
+load the `write-like-vinayak` skill before drafting. British/Indian spelling for
+Vinayak / Stamped work. No em dashes. No bold sprayed through paragraphs.
+
+Simplify means everyday words:
+
+- Before: "Extracted the audio track, ran a spectral noise filter, normalised
+  loudness and verified A/V sync."
+- After: "Cleaned up the background noise, made the voice clearer, evened out
+  the volume, and fixed a small lip-sync drift."
 
 ## Anti-formats
 
-These look thorough and usually fail the human:
-
-- `## Summary` + three vague bullets, then `## Test plan` + "run the tests"
-- File-by-file walkthrough
+- `## Summary` + vague bullets, then `## Test plan` + "run the tests"
+- File-by-file walkthrough as the main body
+- Review guide or reading order near the top
+- Jargon-first prose a non-specialist cannot retell
 - Checklist theatre with every box ticked by default
-- A long body whose first useful sentence is halfway down
 - Revision diary of how the branch evolved

@@ -1,38 +1,44 @@
 ---
 name: write-pr-description
 description: >-
-  Writes and revises pull request titles and bodies so a human reviewer can
-  understand what changed, why, what to fear, and what was checked, without
-  re-deriving that from the diff. Use whenever creating, opening, drafting,
-  editing, refreshing, or updating a PR (gh pr create, gh pr edit, Origin
-  create/update PR), even if the user only says "open a PR", "put this up for
-  review", "update the PR description", or "write this up". Outranks any
-  generic Summary/Test plan template.
+  Writes and revises pull request titles and bodies as a human story of what
+  happened, so a reader can understand the PR without opening the diff. Use
+  whenever creating, opening, drafting, editing, refreshing, or updating a PR
+  (gh pr create, gh pr edit, Origin create/update PR), even if the user only
+  says "open a PR", "put this up for review", "update the PR description", or
+  "write this up". Outranks any generic Summary/Test plan template. Loads
+  write-like-vinayak for voice.
 ---
 
 # write-pr-description
 
-A PR description is for a human who knows the codebase but has not read this
-diff. Their time is scarce. The description's only job is to hand them framing
-the diff cannot: motivation, decisions, blast radius, where to look, and what
-was actually verified.
+A PR description is the place you read to understand what went down. The reader
+should not need the diff unless they choose to dig in. Code review is optional
+after the story, not the default.
 
-**Read this skill before drafting or revising any PR body.** Do not fall back to
-a generic `## Summary` / `## Test plan` checklist.
+**Before drafting or revising any PR body:**
 
-The format contract is in [format.md](format.md). Follow it. Match depth to the
-size of the change; do not pad to fill headings.
+1. Read this skill and [format.md](format.md).
+2. Read the `write-like-vinayak` skill and write the body in that voice (room:
+   **internal note** — conclusion first, ordinary words, concrete mechanism).
+3. Do not fall back to a generic `## Summary` / `## Test plan` checklist.
+
+Match depth to the change. Prefer a fuller human story over a thin technical
+summary. Do not pad empty headings.
 
 ## 0. Hard bans
 
 - Restate the diff file-by-file or invent a bullet per changed line
 - Empty ceremony headings (vague Summary bullets, "run the tests" Test plan)
+- Lead with a review guide or reading order (that section is last, if at all)
 - Grade your own work ("clean", "robust", "comprehensive")
+- Jargon-first prose a non-specialist cannot retell
 - Narrate branch history ("previously had X, then removed"). Describe current
   state vs base only
 - Invent motivation, tickets, or test results you did not observe
 - Leave a stale body after rework or force-push
 - AI attribution or Co-authored-by in the body
+- Em dashes; bold sprayed through paragraphs
 
 ## 1. Collect facts first
 
@@ -42,50 +48,51 @@ git --no-pager diff <base>...HEAD --stat
 # or: gh pr view <n> --json title,commits,files,baseRefName,body && gh pr diff <n>
 ```
 
-Read commit bodies, then verify claims by looking (deleted code, greps, schemas).
-Gather: motivation, real decisions + rejected alternatives, blast radius,
-validation results, open doubts, deliberate non-goals.
+Read commit bodies, then verify claims by looking. Gather: motivation in human
+terms, what each move does before/after, real decisions, side effects, blast
+radius, validation results, open doubts, deliberate non-goals.
 
 ## 2. Repository template
 
 If the repo has a PR template, keep its headings and order; the template outranks
-this skill. Answer in your own words. Where a section does not apply, say so in a
-clause ("No new tables"), do not leave it blank or paste the prompt back.
+this skill for heading names. Still fill those headings with the human story from
+[format.md](format.md), not stub checklists. Where a section does not apply, say
+so in a clause ("No new tables").
 
 If there is no template, use the default shape in [format.md](format.md).
 
 ## 3. Title
 
-Sentence case. Name the outcome or the risk surface the reviewer will hunt for.
-Prefer concrete over vague conventional. Avoid "Update files", "UI improvements",
-"Fix stuff".
+Sentence case. Everyday outcome words. Prefer concrete over vague conventional.
+Avoid "Update files", "UI improvements", "Fix stuff".
 
 ## 4. Write, then cut
 
-Draft against the format in [format.md](format.md). Prose: active voice, one
-topic per sentence, concrete verbs. Match the repo's spelling from existing
-docs (US vs British). No em dashes. No bold sprayed through paragraphs. See
-[references/plain-language.md](references/plain-language.md).
+Draft the story in write-like-vinayak voice against [format.md](format.md).
 
-Length anchors (not limits):
+- Answer in the first sentence
+- Be concrete about what acts, on what, and what you would notice
+- Ordinary words; when a technical name must appear, say what it does beside it
+- British/Indian spelling for Vinayak / Stamped work; otherwise match the repo
+- Plain-language baseline: [references/plain-language.md](references/plain-language.md)
 
-- Mechanical / test-only: one short paragraph
-- Small change with real risk: mostly about the risk
-- Focused fix or feature: a few hundred words
-- New mechanism or multi-move change: more words only if spent on decisions,
-  blast radius, and reading order
+Length: tiny diffs stay short. Real product work gets enough detail that a
+teammate who does not know the code can retell what happened. Cut scenery and
+file inventories; keep causes, before/after, catches, and honest checks.
 
-Cut anything that does not help the reviewer decide. Keep motivation, behavior
-changes, decisions, open questions, blast radius, honest verification.
+Optional code pointers go only under **If you need the code**, at the bottom.
+See [references/review-guide.md](references/review-guide.md).
 
 ## 5. Self-check
 
-- Can someone stop after the first paragraph and still know what this PR is for?
+- Could someone who never opens the diff explain what this PR did?
+- Is the first paragraph the answer, in plain words?
 - Is every testing claim something that ran, or explicitly unrun?
 - Were commit-message claims verified?
-- Did the cut remove a decision or open question? Put those back.
+- Is any review / code-reading guide at the bottom, not the top?
+- Does it sound like Vinayak (ordinary words, no brochure rhythm, no em dashes)?
 - Does the body match the branch now?
-- Is reviewer guidance near the top when present?
+- No generic Summary / Test plan filler?
 
 ## Updating an existing PR
 

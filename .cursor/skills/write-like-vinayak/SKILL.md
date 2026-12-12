@@ -1,6 +1,13 @@
 ---
 name: Write like Vinayak
-description: Use whenever drafting or editing any copy for Vinayak Raizada or for Stamped, such as website copy, client letters, investor answers, video scripts, decks, LinkedIn and other social posts, emails and internal notes. Covers his ranked principles, voice and sentence rules, structure patterns, claims and numbers, room-by-room rules, banned words and shapes, how to treat his edits, and a pre-send checklist.
+description: >-
+  Use whenever drafting or editing any copy for Vinayak Raizada or for Stamped,
+  such as website copy, client letters, investor answers, video scripts, decks,
+  LinkedIn and other social posts, emails, internal notes, and pull request
+  descriptions. Covers his ranked principles, voice and sentence rules, structure
+  patterns, claims and numbers, room-by-room rules, banned words and shapes, how
+  to treat his edits, and a pre-send checklist. For PR bodies, pair with
+  write-pr-description (internal-note room, everyday words).
 ---
 
 # Write like Vinayak
@@ -142,6 +149,7 @@ Example:
 | Investor video or essay | Answer in the first line. About 190 to 205 words for a 90-second answer. The mechanism, what the money buys (as uses, not figures), the end state. Bold, retellable stories that show the workflow and the agency. One scene and one proof per field. | Place names the listener cannot use, jokes, post lines, résumé padding, a prestige word repeated |
 | Plant technical note | Constraints, data path, who acts, what is measured, illustrative numbers labelled. Moderately technical, in the plant's own machine names. | Investor vocabulary, brochure openers, fake certainty |
 | Internal note | Lead with the conclusion. Full history allowed, including failed directions and internal mottos. Mark confidence and open questions. Do not force a three-beat close. | Pasting internal history or mottos into external copy |
+| Pull request description | Same room as an internal note, through `write-pr-description`. Everyday words so a non-specialist can retell what landed without opening the diff. Story first; code pointers last or omitted. | Jargon-first summaries, Summary/Test plan stubs, review guides at the top |
 | Social posts | See section 6. | Company-copy phrase banks into posts, and post lines into any other room |
 | One-page leave-behind | Regions, one job each. A large explaining line. Two short labels. One product card with a spoken headline, three boxes, three buttons, and a sample caption. Four short steps on a different machine. | A company block that repeats the lede. A slogan under the buttons. The same scene in every region. |
 
